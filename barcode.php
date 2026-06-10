@@ -1184,7 +1184,8 @@ class barcode_generator {
 			$values[] = $checksum;
 		}
 		$alphabet = array_values($this->code_93_alphabet);
-		for ($i = count($values) - 2, $n = count($values); $i < $n; $i++) {
+		$cstValuesCount = count($values);
+		for ($i = $cstValuesCount - 2, $n = $cstValuesCount; $i < $n; $i++) {
 			$block = $alphabet[$values[$i]];
 			$modules[] = array(1, $block[0], 1);
 			$modules[] = array(0, $block[1], 1);
@@ -1256,7 +1257,8 @@ class barcode_generator {
 			$values[] = $checksum;
 		}
 		$alphabet = array_values($this->code_93_alphabet);
-		for ($i = count($values) - 2, $n = count($values); $i < $n; $i++) {
+		$cstValuesCount = count($values);
+		for ($i = $cstValuesCount - 2, $n = $cstValuesCount; $i < $n; $i++) {
 			$block = $alphabet[$values[$i]];
 			$modules[] = array(1, $block[0], 1);
 			$modules[] = array(0, $block[1], 1);
@@ -1422,7 +1424,8 @@ class barcode_generator {
 		$label = preg_replace('/[\x00-\x1F\x7F]/', ' ', $labelData);
 		$chars = $this->code_128_normalize($data, $dstate, $fnc1);
 		$checksum = $chars[0] % 103;
-		for ($i = 1, $n = count($chars); $i < $n; $i++) {
+		$cstCharsCount = count($chars);
+		for ($i = 1, $n = $cstCharsCount; $i < $n; $i++) {
 			$checksum += $i * $chars[$i];
 			$checksum %= 103;
 		}
@@ -1777,7 +1780,8 @@ class barcode_generator {
 		while (count($code) % 8) $code[] = 0;
 		/* Convert from bit level to byte level. */
 		$data = array();
-		for ($i = 0, $n = count($code); $i < $n; $i += 8) {
+		$cstCodeCount = count($code);
+		for ($i = 0, $n = $cstCodeCount; $i < $n; $i += 8) {
 			$byte = 0;
 			if ($code[$i + 0]) $byte |= 0x80;
 			if ($code[$i + 1]) $byte |= 0x40;
@@ -1789,8 +1793,9 @@ class barcode_generator {
 			if ($code[$i + 7]) $byte |= 0x01;
 			$data[] = $byte;
 		}
+		$cstDataCount = count($data);
 		for (
-			$i = count($data), $a = 1, $n = $ec_params[0];
+			$i = $cstDataCount, $a = 1, $n = $ec_params[0];
 			$i < $n; $i++, $a ^= 1
 		) {
 			$data[] = $a ? 236 : 17;
@@ -2023,7 +2028,8 @@ class barcode_generator {
 	private function qr_encode_ec($data, $ec_params, $version) {
 		$blocks = $this->qr_ec_split($data, $ec_params);
 		$ec_blocks = array();
-		for ($i = 0, $n = count($blocks); $i < $n; $i++) {
+		$cstBlocksCount = count($blocks);
+		for ($i = 0, $n = $cstBlocksCount; $i < $n; $i++) {
 			$ec_blocks[] = $this->qr_ec_divide($blocks[$i], $ec_params);
 		}
 		$data = $this->qr_ec_interleave($blocks);
@@ -2964,7 +2970,8 @@ class barcode_generator {
 
 	private function dmtx_encode_ec($data, $ec_params) {
 		$blocks = $this->dmtx_ec_split($data, $ec_params);
-		for ($i = 0, $n = count($blocks); $i < $n; $i++) {
+		$cstBlocksCount = count($blocks);
+		for ($i = 0, $n = $cstBlocksCount; $i < $n; $i++) {
 			$ec_block = $this->dmtx_ec_divide($blocks[$i], $ec_params);
 			$blocks[$i] = array_merge($blocks[$i], $ec_block);
 		}
@@ -2977,7 +2984,8 @@ class barcode_generator {
 		for ($i = 0; $i < $num_blocks; $i++) {
 			$blocks[$i] = array();
 		}
-		for ($i = 0, $length = count($data); $i < $length; $i++) {
+		$cstDataCount = count($data);
+		for ($i = 0, $length = $cstDataCount; $i < $length; $i++) {
 			$blocks[$i % $num_blocks][] = $data[$i];
 		}
 		return $blocks;
